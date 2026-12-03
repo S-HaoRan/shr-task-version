@@ -2,7 +2,7 @@
 
 一个前后端分离的任务协作管理系统，覆盖「用户与权限、任务管理、后台管理」三大模块。后端采用 Spring Boot 3 分层架构，前端参考 [RuoYi-Vue-Plus 6.x（plus-ui）](https://github.com/dromara/RuoYi-Vue-Plus) 的工程约定自研实现。
 
-> 本仓库为独立作品，参考了 oral-medicine / RuoYi-Vue-Plus 的**分层思想与工程约定**，代码为本次任务从零编写，非开源项目拷贝。
+> 本仓库为独立作品，参考了 **oral-medicine**（作者本人做的口腔种植项目）与 **RuoYi-Vue-Plus**（开源后台框架）的**分层思想与工程约定**；其中 oral-medicine 为作者自有项目、RuoYi-Vue-Plus 为第三方开源框架，二者均只借鉴其架构与规范思路，本仓库代码为本次任务从零编写，非任何项目的拷贝。
 
 ---
 
