@@ -124,9 +124,10 @@ const query = reactive<AdminTaskQuery>({
 })
 
 // 加载用户下拉（取前 100 个，演示数据足够）
+// 管理员不产生任务，无需出现在按用户筛选的下拉里，过滤掉 ADMIN 角色
 async function loadUsers() {
   const res = await listUserStats({ page: 1, size: 100 })
-  users.value = res.records
+  users.value = res.records.filter((u) => u.role !== 'ADMIN')
 }
 
 async function getList() {
