@@ -24,6 +24,7 @@ public enum TaskPriority {
         this.desc = desc;
     }
 
+    /** 依据数据库存储的整型编码反查枚举，取值非法时抛出业务异常 */
     public static TaskPriority of(Integer code) {
         for (TaskPriority p : values()) {
             if (p.code.equals(code)) {

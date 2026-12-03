@@ -1,6 +1,7 @@
 import request from '@/utils/request'
 import type { PageResult, TaskVO } from '@/types'
 
+/** 用户列表查询条件 */
 export interface UserQuery {
   page: number
   size: number
@@ -9,6 +10,7 @@ export interface UserQuery {
   role?: string
 }
 
+/** 全站任务查询条件 */
 export interface AdminTaskQuery {
   page: number
   size: number
@@ -17,15 +19,17 @@ export interface AdminTaskQuery {
   keyword?: string
 }
 
-// 用户及任务统计（后端返回 UserStatVO，这里以 any 结构直接消费）
+/** 分页查询用户及其任务统计（总数/已完成/完成率），仅管理员可访问 */
 export function listUserStats(params: UserQuery): Promise<PageResult<any>> {
   return request.get('/admin/users', { params })
 }
 
+/** 启用/禁用指定用户账号（status: 0-禁用 1-启用） */
 export function changeUserStatus(id: number, status: number): Promise<void> {
   return request.put(`/admin/users/${id}/status`, null, { params: { status } })
 }
 
+/** 分页查询全站任务（可按用户/状态筛选），仅管理员可访问 */
 export function listAllTasks(params: AdminTaskQuery): Promise<PageResult<TaskVO>> {
   return request.get('/admin/tasks', { params })
 }

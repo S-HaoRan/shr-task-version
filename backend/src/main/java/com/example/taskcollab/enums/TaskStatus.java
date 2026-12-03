@@ -24,6 +24,7 @@ public enum TaskStatus {
         this.desc = desc;
     }
 
+    /** 依据数据库存储的整型编码反查枚举，取值非法时抛出业务异常 */
     public static TaskStatus of(Integer code) {
         for (TaskStatus s : values()) {
             if (s.code.equals(code)) {

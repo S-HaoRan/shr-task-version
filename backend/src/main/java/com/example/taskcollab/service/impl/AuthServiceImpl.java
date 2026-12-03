@@ -85,11 +85,13 @@ public class AuthServiceImpl implements AuthService {
         return user.getId();
     }
 
+    /** 登出：销毁当前 Sa-Token 会话 */
     @Override
     public void logout() {
         StpUtil.logout();
     }
 
+    /** 获取当前登录用户信息（依据登录态中的 userId 查库，用于刷新后恢复用户态） */
     @Override
     public UserVO getCurrentUser() {
         SysUser user = userMapper.selectById(LoginHelper.getUserId());
