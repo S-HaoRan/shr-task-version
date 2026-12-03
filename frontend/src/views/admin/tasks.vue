@@ -19,6 +19,13 @@
             <el-option label="已完成" :value="2" />
           </el-select>
         </el-form-item>
+        <el-form-item label="优先级">
+          <el-select v-model="query.priority" placeholder="全部" clearable style="width: 130px">
+            <el-option label="高" :value="1" />
+            <el-option label="中" :value="2" />
+            <el-option label="低" :value="3" />
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button type="primary" :icon="Search" @click="handleSearch">查询</el-button>
           <el-button :icon="Refresh" @click="handleReset">重置</el-button>
@@ -110,6 +117,7 @@ const query = reactive<AdminTaskQuery>({
   size: 10,
   userId: undefined,
   status: undefined,
+  priority: undefined,
   keyword: '',
   sortField: 'createTime',
   sortOrder: 'desc'
@@ -129,6 +137,7 @@ async function getList() {
       size: query.size,
       userId: query.userId,
       status: query.status,
+      priority: query.priority,
       keyword: query.keyword || undefined,
       sortField: query.sortField,
       sortOrder: query.sortOrder
@@ -161,6 +170,7 @@ function handleSortChange({ prop, order }: { prop: string; order: string | null 
 function handleReset() {
   query.userId = undefined
   query.status = undefined
+  query.priority = undefined
   query.keyword = ''
   query.sortField = 'createTime'
   query.sortOrder = 'desc'

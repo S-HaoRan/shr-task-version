@@ -16,6 +16,7 @@ export interface AdminTaskQuery {
   size: number
   userId?: number
   status?: number
+  priority?: number
   keyword?: string
   sortField?: 'createTime' | 'dueDate'
   sortOrder?: 'asc' | 'desc'

@@ -28,6 +28,9 @@
             <if test="q.status != null">
                 AND t.status = #{q.status}
             </if>
+            <if test="q.priority != null">
+                AND t.priority = #{q.priority}
+            </if>
             <if test="q.keyword != null and q.keyword != ''">
                 AND t.title LIKE CONCAT('%', #{q.keyword}, '%')
             </if>

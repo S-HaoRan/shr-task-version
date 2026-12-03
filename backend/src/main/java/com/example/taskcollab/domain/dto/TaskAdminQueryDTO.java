@@ -19,6 +19,10 @@ public class TaskAdminQueryDTO extends PageQuery {
     @Schema(description = "状态：0-待处理 1-进行中 2-已完成，不传表示全部")
     private Integer status;
 
+    /** 按优先级筛选，为空表示不限 */
+    @Schema(description = "优先级：1-高 2-中 3-低，不传表示全部")
+    private Integer priority;
+
     /** 标题关键词，模糊匹配，为空表示不限 */
     @Schema(description = "标题关键词（模糊匹配）")
     private String keyword;
