@@ -52,6 +52,12 @@ public class DataInitializer implements ApplicationRunner {
                 LocalDate.now().plusDays(3), TaskPriority.HIGH, TaskStatus.PROCESSING);
         createTask(admin.getId(), "整理验收账号", "为评审准备管理员/普通用户账号",
                 LocalDate.now().plusDays(1), TaskPriority.MEDIUM, TaskStatus.DONE);
+        createTask(admin.getId(), "审阅全站任务统计", "关注完成率偏低的同学并跟进",
+                LocalDate.now().plusDays(2), TaskPriority.MEDIUM, TaskStatus.PENDING);
+        createTask(admin.getId(), "配置每日数据备份", "MySQL 定时备份与恢复演练",
+                LocalDate.now().minusDays(2), TaskPriority.HIGH, TaskStatus.PENDING);
+        createTask(admin.getId(), "发布 v1.0 版本说明", "整理更新日志并同步团队",
+                LocalDate.now().plusDays(8), TaskPriority.LOW, TaskStatus.DONE);
 
         // 张三的任务
         createTask(alice.getId(), "编写需求文档", "梳理任务协作系统的功能清单",
@@ -62,6 +68,14 @@ public class DataInitializer implements ApplicationRunner {
                 LocalDate.now().plusDays(7), TaskPriority.LOW, TaskStatus.PENDING);
         createTask(alice.getId(), "补充单元测试", "覆盖 Service 层核心逻辑",
                 LocalDate.now().plusDays(10), TaskPriority.MEDIUM, TaskStatus.PENDING);
+        createTask(alice.getId(), "修复登录态过期跳转", "token 失效后应跳回登录并保留回跳地址",
+                LocalDate.now().minusDays(1), TaskPriority.HIGH, TaskStatus.PROCESSING);
+        createTask(alice.getId(), "整理接口文档", "补全 Swagger 注解与示例",
+                LocalDate.now().plusDays(4), TaskPriority.LOW, TaskStatus.DONE);
+        createTask(alice.getId(), "优化任务列表查询", "为筛选与排序补充联合索引",
+                LocalDate.now().plusDays(6), TaskPriority.MEDIUM, TaskStatus.PENDING);
+        createTask(alice.getId(), "编写用户操作手册", "面向评审的使用说明",
+                LocalDate.now().plusDays(12), TaskPriority.LOW, TaskStatus.PENDING);
 
         // 李四的任务
         createTask(bob.getId(), "接口联调", "与前端联调任务管理接口",
@@ -70,8 +84,16 @@ public class DataInitializer implements ApplicationRunner {
                 LocalDate.now().plusDays(6), TaskPriority.LOW, TaskStatus.DONE);
         createTask(bob.getId(), "数据库索引优化", "为高频查询补充联合索引",
                 LocalDate.now().plusDays(9), TaskPriority.MEDIUM, TaskStatus.PENDING);
+        createTask(bob.getId(), "处理历史遗留越权缺陷", "补齐数据归属校验",
+                LocalDate.now().minusDays(3), TaskPriority.HIGH, TaskStatus.DONE);
+        createTask(bob.getId(), "接入统一异常告警", "关键错误推送运维群",
+                LocalDate.now().plusDays(5), TaskPriority.MEDIUM, TaskStatus.PENDING);
+        createTask(bob.getId(), "压测登录接口", "评估并发下的响应时间",
+                LocalDate.now().plusDays(7), TaskPriority.LOW, TaskStatus.PROCESSING);
+        createTask(bob.getId(), "梳理权限矩阵", "普通用户与管理员可访问范围",
+                LocalDate.now().plusDays(3), TaskPriority.MEDIUM, TaskStatus.DONE);
 
-        log.info("种子数据初始化完成：1 管理员 + 2 普通用户 + 9 条任务");
+        log.info("种子数据初始化完成：1 管理员 + 2 普通用户 + 20 条任务");
     }
 
     private SysUser createUser(String username, String rawPwd, String nickname,
