@@ -7,7 +7,8 @@
             style="width: 200px" @keyup.enter="handleSearch" />
         </el-form-item>
         <el-form-item label="用户">
-          <el-select v-model="query.userId" placeholder="全部用户" clearable filterable style="width: 180px">
+          <el-select v-model="query.userId" placeholder="全部用户" clearable filterable style="width: 180px"
+            @visible-change="handleUsersVisible">
             <el-option v-for="u in users" :key="u.userId" :label="`${u.nickname || u.username}(${u.username})`"
               :value="u.userId" />
           </el-select>
@@ -128,6 +129,11 @@ const query = reactive<AdminTaskQuery>({
 async function loadUsers() {
   const res = await listUserStats({ page: 1, size: 100 })
   users.value = res.records.filter((u) => u.role !== 'ADMIN')
+}
+
+// 下拉展开时重新拉取，保证新注册/变更的用户能及时出现
+function handleUsersVisible(visible: boolean) {
+  if (visible) loadUsers()
 }
 
 async function getList() {
