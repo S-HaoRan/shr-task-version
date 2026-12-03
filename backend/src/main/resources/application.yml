@@ -19,7 +19,7 @@ spring:
       # 种子数据由 DataInitializer 在启动时用 BCrypt 加密后写入（幂等），故此处不配 data-locations
       continue-on-error: false
 
-# MyBatis-Plus
+# MyBatis-Plus 持久层配置
 mybatis-plus:
   configuration:
     map-underscore-to-camel-case: true
@@ -45,7 +45,7 @@ sa-token:
   # 前端登录后 token 放在请求头 Authorization 中，无需 Bearer 前缀
   token-prefix: ""
 
-# springdoc / Swagger UI
+# springdoc / Swagger UI 在线接口文档配置
 springdoc:
   swagger-ui:
     path: /swagger-ui.html

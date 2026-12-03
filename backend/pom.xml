@@ -25,7 +25,7 @@
     </properties>
 
     <dependencies>
-        <!-- Web -->
+        <!-- Web 基础 starter -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
@@ -71,7 +71,7 @@
             <version>${springdoc.version}</version>
         </dependency>
 
-        <!-- Lombok -->
+        <!-- Lombok 简化样板代码 -->
         <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
