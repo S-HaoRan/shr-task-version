@@ -27,7 +27,7 @@
     </el-card>
 
     <el-card shadow="never">
-      <el-table v-loading="loading" :data="list" border stripe>
+      <el-table v-loading="loading" :data="list" border stripe @sort-change="handleSortChange">
         <el-table-column prop="username" label="所属用户" width="130" />
         <el-table-column prop="title" label="标题" min-width="160" show-overflow-tooltip />
         <el-table-column label="优先级" width="90" align="center">
@@ -44,11 +44,11 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="dueDate" label="截止日期" width="120" align="center">
+        <el-table-column prop="dueDate" label="截止日期" width="120" align="center" sortable="custom">
           <template #default="{ row }">{{ row.dueDate || '-' }}</template>
         </el-table-column>
         <el-table-column prop="description" label="描述" min-width="180" show-overflow-tooltip />
-        <el-table-column prop="createTime" label="创建时间" width="160" align="center" />
+        <el-table-column prop="createTime" label="创建时间" width="160" align="center" sortable="custom" />
       </el-table>
 
       <el-pagination class="pager" background layout="total, sizes, prev, pager, next" :total="total"
@@ -69,7 +69,7 @@ const list = ref<TaskVO[]>([])
 const total = ref(0)
 const users = ref<any[]>([])
 
-const query = reactive<AdminTaskQuery>({ page: 1, size: 10, userId: undefined, status: undefined, keyword: '' })
+const query = reactive<AdminTaskQuery>({ page: 1, size: 10, userId: undefined, status: undefined, keyword: '', sortField: 'createTime', sortOrder: 'desc' })
 
 // 加载用户下拉（取前 100 个，演示数据足够）
 async function loadUsers() {
@@ -85,7 +85,9 @@ async function getList() {
       size: query.size,
       userId: query.userId,
       status: query.status,
-      keyword: query.keyword || undefined
+      keyword: query.keyword || undefined,
+      sortField: query.sortField,
+      sortOrder: query.sortOrder
     })
     list.value = res.records
     total.value = res.total
@@ -98,10 +100,26 @@ function handleSearch() {
   query.page = 1
   getList()
 }
+
+// 表头排序：交由后端处理，仅允许 dueDate / createTime 两个字段
+function handleSortChange({ prop, order }: { prop: string; order: string | null }) {
+  if (order && (prop === 'dueDate' || prop === 'createTime')) {
+    query.sortField = prop
+    query.sortOrder = order === 'ascending' ? 'asc' : 'desc'
+  } else {
+    query.sortField = 'createTime'
+    query.sortOrder = 'desc'
+  }
+  query.page = 1
+  getList()
+}
+
 function handleReset() {
   query.userId = undefined
   query.status = undefined
   query.keyword = ''
+  query.sortField = 'createTime'
+  query.sortOrder = 'desc'
   query.page = 1
   getList()
 }

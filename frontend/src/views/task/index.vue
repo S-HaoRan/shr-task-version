@@ -34,7 +34,8 @@
         <el-button type="primary" :icon="Plus" @click="handleAdd">新建任务</el-button>
       </div>
 
-      <el-table v-loading="loading" :data="list" border stripe empty-text="暂无任务，点击右上角新建">
+      <el-table v-loading="loading" :data="list" border stripe empty-text="暂无任务，点击右上角新建"
+        @sort-change="handleSortChange">
         <el-table-column prop="title" label="标题" min-width="160" show-overflow-tooltip />
         <el-table-column prop="priorityText" label="优先级" width="90" align="center">
           <template #default="{ row }">
@@ -46,13 +47,13 @@
             <el-tag :type="statusTagType(row.status)" disable-transitions>{{ row.statusText }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="dueDate" label="截止日期" width="120" align="center">
+        <el-table-column prop="dueDate" label="截止日期" width="120" align="center" sortable="custom">
           <template #default="{ row }">
             <span :class="{ overdue: isOverdue(row) }">{{ row.dueDate || '-' }}</span>
           </template>
         </el-table-column>
         <el-table-column prop="description" label="描述" min-width="180" show-overflow-tooltip />
-        <el-table-column prop="createTime" label="创建时间" width="160" align="center" />
+        <el-table-column prop="createTime" label="创建时间" width="160" align="center" sortable="custom" />
         <el-table-column label="操作" width="140" align="center" fixed="right">
           <template #default="{ row }">
             <el-button link type="primary" :icon="Edit" @click="handleEdit(row)">编辑</el-button>
@@ -119,7 +120,9 @@ const query = reactive({
   size: 10,
   status: undefined as number | undefined,
   priority: undefined as number | undefined,
-  keyword: ''
+  keyword: '',
+  sortField: 'createTime' as 'createTime' | 'dueDate',
+  sortOrder: 'desc' as 'asc' | 'desc'
 })
 
 // 列表查询
@@ -131,7 +134,9 @@ async function getList() {
       size: query.size,
       status: query.status,
       priority: query.priority,
-      keyword: query.keyword || undefined
+      keyword: query.keyword || undefined,
+      sortField: query.sortField,
+      sortOrder: query.sortOrder
     })
     list.value = res.records
     total.value = res.total
@@ -145,10 +150,25 @@ function handleSearch() {
   getList()
 }
 
+// 表头排序：交由后端处理，仅允许 dueDate / createTime 两个字段
+function handleSortChange({ prop, order }: { prop: string; order: string | null }) {
+  if (order && (prop === 'dueDate' || prop === 'createTime')) {
+    query.sortField = prop
+    query.sortOrder = order === 'ascending' ? 'asc' : 'desc'
+  } else {
+    query.sortField = 'createTime'
+    query.sortOrder = 'desc'
+  }
+  query.page = 1
+  getList()
+}
+
 function handleReset() {
   query.status = undefined
   query.priority = undefined
   query.keyword = ''
+  query.sortField = 'createTime'
+  query.sortOrder = 'desc'
   query.page = 1
   getList()
 }

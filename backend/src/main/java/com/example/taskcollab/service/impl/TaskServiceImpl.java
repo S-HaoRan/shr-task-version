@@ -57,9 +57,18 @@ public class TaskServiceImpl implements TaskService {
                 .eq(query.getStatus() != null, Task::getStatus, query.getStatus())
                 .eq(query.getPriority() != null, Task::getPriority, query.getPriority())
                 .like(query.getKeyword() != null && !query.getKeyword().isBlank(),
-                        Task::getTitle, query.getKeyword())
-                .orderByDesc(Task::getCreateTime)
-                .orderByDesc(Task::getId);
+                        Task::getTitle, query.getKeyword());
+
+        // 排序字段白名单：仅允许 dueDate / createTime，其余一律回退到 createTime，杜绝注入
+        boolean byDueDate = "dueDate".equals(query.getSortField());
+        boolean asc = query.isAsc();
+        if (byDueDate) {
+            wrapper.orderBy(true, asc, Task::getDueDate);
+        } else {
+            wrapper.orderBy(true, asc, Task::getCreateTime);
+        }
+        // 次级排序：同值时按 id 倒序，保证分页稳定
+        wrapper.orderByDesc(Task::getId);
 
         Page<Task> page = taskMapper.selectPage(query.toPage(), wrapper);
         List<TaskVO> records = page.getRecords().stream().map(this::toVO).toList();

@@ -23,6 +23,19 @@ public class PageQuery {
     @Max(value = 100, message = "每页条数最大为100")
     private Integer size = 10;
 
+    /** 排序字段，取值由各查询的服务层白名单校验；为空表示使用默认排序 */
+    @Schema(description = "排序字段，如 createTime / dueDate；为空表示默认排序")
+    private String sortField;
+
+    /** 排序方向：asc 升序 / desc 降序，默认降序 */
+    @Schema(description = "排序方向：asc-升序 desc-降序，默认desc", defaultValue = "desc")
+    private String sortOrder;
+
+    /** 是否为升序：sortOrder 为 asc（忽略大小写）时返回 true，否则默认降序 */
+    public boolean isAsc() {
+        return "asc".equalsIgnoreCase(sortOrder);
+    }
+
     /** 转换为 MyBatis-Plus 分页对象，供 Mapper 使用 */
     public <T> Page<T> toPage() {
         return new Page<>(page, size);

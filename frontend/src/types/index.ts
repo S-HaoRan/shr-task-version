@@ -72,6 +72,8 @@ export interface TaskQuery {
   status?: number
   priority?: number
   keyword?: string
+  sortField?: 'createTime' | 'dueDate'
+  sortOrder?: 'asc' | 'desc'
 }
 
 export interface UserStatVO {

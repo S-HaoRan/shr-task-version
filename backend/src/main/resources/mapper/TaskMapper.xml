@@ -32,7 +32,18 @@
                 AND t.title LIKE CONCAT('%', #{q.keyword}, '%')
             </if>
         </where>
-        ORDER BY t.create_time DESC, t.id DESC
+        <!--
+            排序白名单：仅 dueDate / createTime 两个固定列，方向由 q.asc 决定，
+            分支写死列名，不接受外部拼接，避免 ORDER BY 注入。
+        -->
+        ORDER BY
+        <choose>
+            <when test="q.sortField == 'dueDate'">t.due_date</when>
+            <otherwise>t.create_time</otherwise>
+        </choose>
+        <if test="q.asc">ASC</if>
+        <if test="!q.asc">DESC</if>
+        , t.id DESC
     </select>
 
 </mapper>

@@ -17,6 +17,8 @@ export interface AdminTaskQuery {
   userId?: number
   status?: number
   keyword?: string
+  sortField?: 'createTime' | 'dueDate'
+  sortOrder?: 'asc' | 'desc'
 }
 
 /** 分页查询用户及其任务统计（总数/已完成/完成率），仅管理员可访问 */
