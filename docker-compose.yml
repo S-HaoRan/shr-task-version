@@ -1,0 +1,25 @@
+version: "3.8"
+
+# 一键拉起 MySQL 8，便于评审方快速验收。
+# 与后端 application.yml 的默认连接参数保持一致（root/root，库名 task_collab）。
+# 若你本机已有 MySQL，可忽略本文件，直接用环境变量覆盖连接信息即可（见 README）。
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: task-collab-mysql
+    restart: unless-stopped
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: task_collab
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+    volumes:
+      - task_collab_data:/var/lib/mysql
+
+volumes:
+  task_collab_data:
