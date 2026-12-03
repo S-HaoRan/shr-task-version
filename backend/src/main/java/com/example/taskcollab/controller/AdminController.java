@@ -36,12 +36,14 @@ public class AdminController {
     @Operation(summary = "用户列表及任务统计（总数/已完成/完成率）")
     @GetMapping("/users")
     public Result<PageResult<UserStatVO>> users(@Valid UserQueryDTO query) {
+        // 单次聚合查询全站任务统计后在内存装配，避免 N+1
         return Result.ok(userService.pageUserStats(query));
     }
 
     @Operation(summary = "启用/禁用用户账号")
     @PutMapping("/users/{id}/status")
     public Result<Void> changeStatus(@PathVariable Long id, @RequestParam Integer status) {
+        // 服务层拦截：不允许禁用当前登录的管理员
         userService.changeStatus(id, status);
         return Result.ok(status == 1 ? "已启用" : "已禁用", null);
     }
@@ -49,6 +51,7 @@ public class AdminController {
     @Operation(summary = "全站任务列表（可按用户/状态筛选）")
     @GetMapping("/tasks")
     public Result<PageResult<TaskVO>> tasks(@Valid TaskAdminQueryDTO query) {
+        // 管理端联表查询，返回结果附带所属用户名
         return Result.ok(taskService.pageAll(query));
     }
 }

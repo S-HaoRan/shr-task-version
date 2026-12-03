@@ -30,18 +30,21 @@ public class AuthController {
     @Operation(summary = "用户登录")
     @PostMapping("/login")
     public Result<LoginVO> login(@RequestBody @Valid LoginDTO dto) {
+        // 校验通过后由 Sa-Token 生成并返回 token
         return Result.ok(authService.login(dto));
     }
 
     @Operation(summary = "用户注册（仅创建普通用户）")
     @PostMapping("/register")
     public Result<Long> register(@RequestBody @Valid RegisterDTO dto) {
+        // 密码在服务层 BCrypt 加密后入库，返回新用户ID
         return Result.ok("注册成功", authService.register(dto));
     }
 
     @Operation(summary = "退出登录")
     @PostMapping("/logout")
     public Result<Void> logout() {
+        // 销毁当前会话；前端另需清除本地 token
         authService.logout();
         return Result.ok();
     }
@@ -49,6 +52,7 @@ public class AuthController {
     @Operation(summary = "获取当前登录用户信息")
     @GetMapping("/me")
     public Result<UserVO> currentUser() {
+        // 依据登录态返回用户信息，用于刷新页面后恢复用户态
         return Result.ok(authService.getCurrentUser());
     }
 }
