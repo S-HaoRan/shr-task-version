@@ -58,6 +58,20 @@ public class DataInitializer implements ApplicationRunner {
                 LocalDate.now().minusDays(2), TaskPriority.HIGH, TaskStatus.PENDING);
         createTask(admin.getId(), "发布 v1.0 版本说明", "整理更新日志并同步团队",
                 LocalDate.now().plusDays(8), TaskPriority.LOW, TaskStatus.DONE);
+        createTask(admin.getId(), "制定下周迭代计划", "拆分任务、估算工时并对齐优先级",
+                LocalDate.now().plusDays(14), TaskPriority.MEDIUM, TaskStatus.PENDING);
+        createTask(admin.getId(), "审阅团队成员任务进度", "汇总各人完成率与阻塞项",
+                LocalDate.now().plusDays(2), TaskPriority.MEDIUM, TaskStatus.PROCESSING);
+        createTask(admin.getId(), "归档历史项目文档", "统一迁移至知识库并标注废弃",
+                LocalDate.now().minusDays(10), TaskPriority.LOW, TaskStatus.DONE);
+        createTask(admin.getId(), "组织月度复盘会议", "汇总反馈、输出改进清单",
+                LocalDate.now().plusDays(6), TaskPriority.MEDIUM, TaskStatus.PENDING);
+        createTask(admin.getId(), "更新系统运维手册", "补充常见故障处理流程",
+                LocalDate.now().plusDays(20), TaskPriority.LOW, TaskStatus.PENDING);
+        createTask(admin.getId(), "协调跨部门接口对接", "对齐鉴权与数据口径",
+                LocalDate.now().plusDays(4), TaskPriority.HIGH, TaskStatus.PROCESSING);
+        createTask(admin.getId(), "优化数据库连接池配置", "评估 HikariCP 参数与慢查询",
+                LocalDate.now().minusDays(5), TaskPriority.MEDIUM, TaskStatus.DONE);
 
         // 张三的任务
         createTask(alice.getId(), "编写需求文档", "梳理任务协作系统的功能清单",
@@ -76,6 +90,16 @@ public class DataInitializer implements ApplicationRunner {
                 LocalDate.now().plusDays(6), TaskPriority.MEDIUM, TaskStatus.PENDING);
         createTask(alice.getId(), "编写用户操作手册", "面向评审的使用说明",
                 LocalDate.now().plusDays(12), TaskPriority.LOW, TaskStatus.PENDING);
+        createTask(alice.getId(), "完善用户注册校验", "补上邮箱格式与重复用户名提示",
+                LocalDate.now().plusDays(8), TaskPriority.MEDIUM, TaskStatus.PENDING);
+        createTask(alice.getId(), "调试数据导出功能", "定位 CSV 中文乱码问题",
+                LocalDate.now().plusDays(1), TaskPriority.HIGH, TaskStatus.PROCESSING);
+        createTask(alice.getId(), "梳理前端组件复用清单", "抽取通用表单与卡片",
+                LocalDate.now().minusDays(3), TaskPriority.LOW, TaskStatus.DONE);
+        createTask(alice.getId(), "排查图片上传超时", "分析网关与存储桶配置",
+                LocalDate.now().plusDays(9), TaskPriority.MEDIUM, TaskStatus.PENDING);
+        createTask(alice.getId(), "编写数据字典文档", "统一表结构与字段口径",
+                LocalDate.now().plusDays(15), TaskPriority.LOW, TaskStatus.PENDING);
 
         // 李四的任务
         createTask(bob.getId(), "接口联调", "与前端联调任务管理接口",
@@ -92,8 +116,18 @@ public class DataInitializer implements ApplicationRunner {
                 LocalDate.now().plusDays(7), TaskPriority.LOW, TaskStatus.PROCESSING);
         createTask(bob.getId(), "梳理权限矩阵", "普通用户与管理员可访问范围",
                 LocalDate.now().plusDays(3), TaskPriority.MEDIUM, TaskStatus.DONE);
+        createTask(bob.getId(), "集成日志链路追踪", "接入 SkyWalking Agent",
+                LocalDate.now().plusDays(11), TaskPriority.MEDIUM, TaskStatus.PENDING);
+        createTask(bob.getId(), "优化任务列表首屏", "拆分接口、缓存热点数据",
+                LocalDate.now().plusDays(3), TaskPriority.HIGH, TaskStatus.PROCESSING);
+        createTask(bob.getId(), "灰度发布方案准备", "制定按用户 ID 分桶策略",
+                LocalDate.now().plusDays(7), TaskPriority.LOW, TaskStatus.PENDING);
+        createTask(bob.getId(), "修复日期时区偏差", "统一按 Asia/Shanghai 处理",
+                LocalDate.now().minusDays(1), TaskPriority.MEDIUM, TaskStatus.DONE);
+        createTask(bob.getId(), "编写性能监控手册", "指标解读与告警阈值",
+                LocalDate.now().plusDays(13), TaskPriority.LOW, TaskStatus.PENDING);
 
-        log.info("种子数据初始化完成：1 管理员 + 2 普通用户 + 20 条任务");
+        log.info("种子数据初始化完成：1 管理员 + 2 普通用户 + 37 条任务(每人 12~13 条)");
     }
 
     private SysUser createUser(String username, String rawPwd, String nickname,
