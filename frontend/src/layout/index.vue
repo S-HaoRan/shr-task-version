@@ -10,7 +10,8 @@
         </div>
       </div>
       <el-menu :default-active="route.path" router class="app-menu">
-        <el-menu-item index="/tasks">
+        <!-- 管理员不需要「我的任务」入口，仅普通用户可见 -->
+        <el-menu-item v-if="!userStore.isAdmin" index="/tasks">
           <el-icon><List /></el-icon>
           <template #title>我的任务</template>
         </el-menu-item>
@@ -38,7 +39,8 @@
         </div>
       </div>
       <el-menu :default-active="route.path" router class="app-menu" @select="drawerVisible = false">
-        <el-menu-item index="/tasks">
+        <!-- 管理员不需要「我的任务」入口，仅普通用户可见 -->
+        <el-menu-item v-if="!userStore.isAdmin" index="/tasks">
           <el-icon><List /></el-icon>
           <template #title>我的任务</template>
         </el-menu-item>

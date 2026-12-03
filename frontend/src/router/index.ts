@@ -5,6 +5,14 @@ import { useUserStore } from '@/store/modules/user'
 import Layout from '@/layout/index.vue'
 
 /**
+ * 按角色返回落地页：管理员没有「我的任务」入口，默认进入用户统计；
+ * 普通用户默认进入我的任务。
+ */
+function homePath(role?: string): string {
+  return role === 'ADMIN' ? '/admin/users' : '/tasks'
+}
+
+/**
  * 路由元信息约定：
  *  requiresAuth: 是否需要登录
  *  roles: 允许访问的角色（不写表示登录即可）
@@ -89,8 +97,13 @@ router.beforeEach(async (to) => {
   if (roles && roles.length > 0) {
     if (!userStore.userInfo || !roles.includes(userStore.userInfo.role)) {
       ElMessage.error('没有权限访问该页面')
-      return { path: '/tasks' }
+      return { path: homePath(userStore.userInfo?.role) }
     }
+  }
+
+  // 管理员没有「我的任务」页面，访问 /tasks（含根路径重定向而来的）时改落到用户统计
+  if (to.path === '/tasks' && userStore.userInfo?.role === 'ADMIN') {
+    return { path: '/admin/users', replace: true }
   }
   return true
 })
