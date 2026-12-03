@@ -25,6 +25,12 @@ import java.util.stream.Collectors;
 
 /**
  * 管理端用户服务实现。
+ *
+ * 设计要点：
+ *  - pageUserStats 先用一条 group-by 聚合查询拿到「每个用户的任务总数/完成数」映射，
+ *    再在内存中按用户拼装，避免逐个用户 count 造成的 N+1 查询；
+ *  - 完成率保留两位小数，除数为 0 时返回 0，防止除零异常；
+ *  - changeStatus 禁止管理员禁用当前登录的自己，避免把自己踢出系统后无人可管理。
  */
 @Service
 @RequiredArgsConstructor

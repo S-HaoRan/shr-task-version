@@ -24,6 +24,9 @@ public class StpInterfaceImpl implements StpInterface {
         return new ArrayList<>();
     }
 
+    /**
+     * 返回登录用户的角色列表：从 Sa-Token 会话中取出登录时写入的角色，供 checkRole 判定。
+     */
     @Override
     public List<String> getRoleList(Object loginId, String loginType) {
         Object role = StpUtil.getSessionByLoginId(loginId).get(Constants.SESSION_ROLE);

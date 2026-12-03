@@ -21,6 +21,13 @@ import java.util.stream.Collectors;
 
 /**
  * 全局异常处理：把各类异常统一转换为 Result 结构，避免异常堆栈直接暴露给前端。
+ *
+ * 转换约定：
+ *  - NotLoginException → HTTP 401（未登录 / token 失效），前端据此跳转登录页；
+ *  - NotRoleException / NotPermissionException → HTTP 403（角色或权限不足）；
+ *  - 参数校验类异常（MethodArgumentNotValid / Bind / 类型不匹配 / 请求体不可读）→ HTTP 400 并汇总字段错误信息；
+ *  - BusinessException → 沿用其自带的业务码（HTTP 200，由前端按 code 判断）；
+ *  - 其余未知异常 → 记录日志并返回 500 通用提示，兜底不外泄堆栈。
  */
 @Slf4j
 @RestControllerAdvice

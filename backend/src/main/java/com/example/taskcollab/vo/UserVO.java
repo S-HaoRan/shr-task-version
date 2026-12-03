@@ -18,12 +18,15 @@ public class UserVO {
     /** 邮箱 */
     private String email;
 
+    /** 角色编码：USER/ADMIN */
     @Schema(description = "角色：USER/ADMIN")
     private String role;
 
+    /** 角色中文名，用于前端直接展示 */
     @Schema(description = "角色中文名")
     private String roleText;
 
+    /** 账号状态：0-禁用 1-正常 */
     @Schema(description = "账号状态：0-禁用 1-正常")
     private Integer status;
 

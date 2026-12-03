@@ -14,6 +14,9 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class OpenApiConfig {
 
+    /**
+     * 定义文档基本信息，并注册基于 Authorization 请求头的鉴权方案，便于在 Swagger UI 直接调试。
+     */
     @Bean
     public OpenAPI taskCollabOpenApi() {
         return new OpenAPI()

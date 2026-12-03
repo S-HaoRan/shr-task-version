@@ -34,6 +34,9 @@ public class SaTokenConfigure implements WebMvcConfigurer {
             "/error"
     };
 
+    /**
+     * 注册 Sa-Token 拦截器：对非公共路径统一校验登录，对 /admin/** 追加 ADMIN 角色校验。
+     */
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(new SaInterceptor(handle -> {

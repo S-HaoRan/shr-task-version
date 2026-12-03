@@ -25,6 +25,13 @@ import java.time.format.DateTimeFormatter;
 
 /**
  * 认证服务实现。
+ *
+ * 设计要点：
+ *  - 密码仅以 BCrypt 密文存储，登录时用 passwordEncoder.matches 校验，明文永不落库；
+ *  - 登录成功后调用 StpUtil.login 生成 token，并把 userId/username/role 写入 Sa-Token 会话，
+ *    后续请求通过会话读取当前用户，避免前端传 userId 造成的伪造；
+ *  - 登录失败对「用户不存在」与「密码错误」返回统一提示，防止账号枚举；
+ *  - 注册强制为普通用户角色（USER），管理员账号仅由种子数据初始化产生。
  */
 @Slf4j
 @Service
