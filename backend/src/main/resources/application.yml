@@ -16,6 +16,9 @@ spring:
     init:
       mode: always
       schema-locations: classpath:sql/schema.sql
+      # 强制以 UTF-8 解析建表脚本：否则在非中文默认编码的机器上（如 JDK17 + 中文 Windows 的 GBK），
+      # schema.sql 里的中文表/列注释会被误读成乱码写入数据库
+      encoding: UTF-8
       # 种子数据由 DataInitializer 在启动时用 BCrypt 加密后写入（幂等），故此处不配 data-locations
       continue-on-error: false
 
