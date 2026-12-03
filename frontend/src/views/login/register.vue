@@ -8,7 +8,7 @@
     <div class="login-shell">
       <aside v-if="!isMobile" class="brand-panel">
         <div class="brand-logo">
-          <span class="brand-mark">T</span>
+          <span class="brand-mark"><el-icon><Finished /></el-icon></span>
           <span class="brand-name">Task Collab</span>
         </div>
         <h1 class="brand-title">加入协作，<br />从此刻开始</h1>
@@ -77,7 +77,7 @@
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
-import { User, Lock, Message, Postcard, Select } from '@element-plus/icons-vue'
+import { User, Lock, Message, Postcard, Select, Finished } from '@element-plus/icons-vue'
 import { register } from '@/api/auth'
 
 const router = useRouter()
@@ -221,9 +221,13 @@ async function handleRegister() {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 16px;
+  color: #fff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.brand-mark .el-icon {
+  font-size: 22px;
 }
 
 .brand-name {

@@ -11,7 +11,7 @@
       <!-- 左侧品牌区（窄屏隐藏） -->
       <aside v-if="!isMobile" class="brand-panel">
         <div class="brand-logo">
-          <span class="brand-mark">T</span>
+          <span class="brand-mark"><el-icon><Finished /></el-icon></span>
           <span class="brand-name">Task Collab</span>
         </div>
         <h1 class="brand-title">让每一次协作<br />都被清晰追踪</h1>
@@ -61,7 +61,7 @@
 import { onBeforeUnmount, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
-import { User, Lock, Select } from '@element-plus/icons-vue'
+import { User, Lock, Select, Finished } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/modules/user'
 import type { LoginForm } from '@/types'
 
@@ -221,9 +221,13 @@ async function handleLogin() {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 16px;
+  color: #fff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+}
+
+.brand-mark .el-icon {
+  font-size: 22px;
 }
 
 .brand-name {

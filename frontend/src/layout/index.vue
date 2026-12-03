@@ -3,7 +3,7 @@
     <!-- 桌面端：固定侧边栏；移动端：抽屉式 -->
     <el-aside v-if="!isMobile" width="220px" class="app-aside">
       <div class="logo">
-        <div class="logo-mark">T</div>
+        <div class="logo-mark"><el-icon><Finished /></el-icon></div>
         <div class="logo-text">
           <span class="logo-title">任务协作</span>
           <span class="logo-sub">Task Collab</span>
@@ -31,7 +31,7 @@
     <el-drawer v-else v-model="drawerVisible" direction="ltr" size="240px" :with-header="false"
       class="app-drawer">
       <div class="logo logo--dark">
-        <div class="logo-mark">T</div>
+        <div class="logo-mark"><el-icon><Finished /></el-icon></div>
         <div class="logo-text">
           <span class="logo-title">任务协作</span>
           <span class="logo-sub">Task Collab</span>
@@ -99,7 +99,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox, ElMessage } from 'element-plus'
-import { List, User, Files, ArrowDown, Expand, SwitchButton } from '@element-plus/icons-vue'
+import { List, User, Files, ArrowDown, Expand, SwitchButton, Finished } from '@element-plus/icons-vue'
 import { useUserStore } from '@/store/modules/user'
 
 const route = useRoute()
@@ -179,12 +179,16 @@ async function handleCommand(cmd: string) {
   border-radius: 8px;
   background: linear-gradient(135deg, #4facfe 0%, #00c6a9 100%);
   color: #fff;
-  font-weight: 700;
+  font-size: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
-  letter-spacing: 0.5px;
   box-shadow: 0 4px 10px rgba(79, 172, 254, 0.35);
+  flex-shrink: 0;
+}
+
+.logo-mark .el-icon {
+  font-size: 20px;
 }
 
 .logo-text {
