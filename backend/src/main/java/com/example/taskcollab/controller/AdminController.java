@@ -8,6 +8,7 @@ import com.example.taskcollab.dto.UserQueryDTO;
 import com.example.taskcollab.service.TaskService;
 import com.example.taskcollab.service.UserService;
 import com.example.taskcollab.vo.TaskVO;
+import com.example.taskcollab.vo.UserDetailVO;
 import com.example.taskcollab.vo.UserStatVO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -38,6 +39,13 @@ public class AdminController {
     public Result<PageResult<UserStatVO>> users(@Valid UserQueryDTO query) {
         // 单次聚合查询全站任务统计后在内存装配，避免 N+1
         return Result.ok(userService.pageUserStats(query));
+    }
+
+    @Operation(summary = "查看单个用户详情（基本信息 + 任务统计）")
+    @GetMapping("/users/{id}")
+    public Result<UserDetailVO> userDetail(@PathVariable Long id) {
+        // 管理员可查看任意用户的详细信息
+        return Result.ok(userService.getUserDetail(id));
     }
 
     @Operation(summary = "启用/禁用用户账号")

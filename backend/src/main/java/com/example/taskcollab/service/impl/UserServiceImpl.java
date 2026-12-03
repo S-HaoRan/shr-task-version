@@ -8,9 +8,13 @@ import com.example.taskcollab.common.LoginHelper;
 import com.example.taskcollab.common.PageResult;
 import com.example.taskcollab.dto.UserQueryDTO;
 import com.example.taskcollab.entity.SysUser;
+import com.example.taskcollab.entity.Task;
+import com.example.taskcollab.enums.RoleType;
+import com.example.taskcollab.enums.TaskStatus;
 import com.example.taskcollab.mapper.SysUserMapper;
 import com.example.taskcollab.mapper.TaskMapper;
 import com.example.taskcollab.service.UserService;
+import com.example.taskcollab.vo.UserDetailVO;
 import com.example.taskcollab.vo.UserStatVO;
 import com.example.taskcollab.vo.UserTaskStat;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -38,6 +43,9 @@ public class UserServiceImpl implements UserService {
 
     private final SysUserMapper userMapper;
     private final TaskMapper taskMapper;
+
+    /** 注册时间展示格式 */
+    private static final DateTimeFormatter DT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     @Override
     public PageResult<UserStatVO> pageUserStats(UserQueryDTO query) {
@@ -72,6 +80,36 @@ public class UserServiceImpl implements UserService {
         }).toList();
 
         return new PageResult<>(records, page.getTotal(), page.getCurrent(), page.getSize());
+    }
+
+    @Override
+    public UserDetailVO getUserDetail(Long userId) {
+        SysUser user = userMapper.selectById(userId);
+        if (user == null) {
+            throw new BusinessException(ErrorCode.USER_NOT_FOUND);
+        }
+        // 仅统计该用户的任务：@TableLogic 会自动过滤已删除记录
+        long total = taskMapper.selectCount(new LambdaQueryWrapper<Task>()
+                .eq(Task::getUserId, userId));
+        long completed = taskMapper.selectCount(new LambdaQueryWrapper<Task>()
+                .eq(Task::getUserId, userId)
+                .eq(Task::getStatus, TaskStatus.DONE.getCode()));
+
+        UserDetailVO vo = new UserDetailVO();
+        vo.setUserId(user.getId());
+        vo.setUsername(user.getUsername());
+        vo.setNickname(user.getNickname());
+        vo.setEmail(user.getEmail());
+        vo.setRole(user.getRole());
+        vo.setRoleText(RoleType.ADMIN.getCode().equals(user.getRole())
+                ? RoleType.ADMIN.getDesc() : RoleType.USER.getDesc());
+        vo.setStatus(user.getStatus());
+        vo.setStatusText(user.getStatus() != null && user.getStatus() == 1 ? "正常" : "禁用");
+        vo.setCreateTime(user.getCreateTime() == null ? null : user.getCreateTime().format(DT));
+        vo.setTotal(total);
+        vo.setCompleted(completed);
+        vo.setCompletionRate(calcRate(completed, total));
+        return vo;
     }
 
     @Override

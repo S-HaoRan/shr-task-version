@@ -1,5 +1,5 @@
 import request from '@/utils/request'
-import type { PageResult, TaskVO } from '@/types'
+import type { PageResult, TaskVO, UserStatVO, UserDetailVO } from '@/types'
 
 /** 用户列表查询条件 */
 export interface UserQuery {
@@ -20,8 +20,13 @@ export interface AdminTaskQuery {
 }
 
 /** 分页查询用户及其任务统计（总数/已完成/完成率），仅管理员可访问 */
-export function listUserStats(params: UserQuery): Promise<PageResult<any>> {
+export function listUserStats(params: UserQuery): Promise<PageResult<UserStatVO>> {
   return request.get('/admin/users', { params })
+}
+
+/** 查看单个用户详情（基本信息 + 任务统计），仅管理员可访问 */
+export function getUserDetail(id: number): Promise<UserDetailVO> {
+  return request.get(`/admin/users/${id}`)
 }
 
 /** 启用/禁用指定用户账号（status: 0-禁用 1-启用） */

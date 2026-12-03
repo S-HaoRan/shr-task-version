@@ -50,8 +50,9 @@
             <el-progress :percentage="row.completionRate" :stroke-width="14" text-inside />
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="120" align="center" fixed="right">
+        <el-table-column label="操作" width="160" align="center" fixed="right">
           <template #default="{ row }">
+            <el-button link type="primary" @click="handleView(row)">查看</el-button>
             <el-button v-if="row.status === 1" link type="danger" @click="handleToggle(row, 0)">禁用</el-button>
             <el-button v-else link type="success" @click="handleToggle(row, 1)">启用</el-button>
           </template>
@@ -61,6 +62,30 @@
       <el-pagination class="pager" background layout="total, prev, pager, next" :total="total"
         v-model:current-page="query.page" :page-size="query.size" @current-change="getList" />
     </el-card>
+
+    <!-- 用户详情弹窗 -->
+    <el-dialog v-model="detailVisible" title="用户信息" width="520px">
+      <el-descriptions v-loading="detailLoading" :column="1" border>
+        <el-descriptions-item label="用户名">{{ detail?.username }}</el-descriptions-item>
+        <el-descriptions-item label="昵称">{{ detail?.nickname || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="邮箱">{{ detail?.email || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="角色">
+          <el-tag :type="detail?.role === 'ADMIN' ? 'danger' : 'info'">{{ detail?.roleText }}</el-tag>
+        </el-descriptions-item>
+        <el-descriptions-item label="状态">
+          <el-tag :type="detail?.status === 1 ? 'success' : 'info'">{{ detail?.statusText }}</el-tag>
+        </el-descriptions-item>
+        <el-descriptions-item label="注册时间">{{ detail?.createTime || '-' }}</el-descriptions-item>
+        <el-descriptions-item label="任务总数">{{ detail?.total }}</el-descriptions-item>
+        <el-descriptions-item label="已完成">{{ detail?.completed }}</el-descriptions-item>
+        <el-descriptions-item label="完成率">
+          <el-progress :percentage="detail?.completionRate ?? 0" :stroke-width="14" text-inside />
+        </el-descriptions-item>
+      </el-descriptions>
+      <template #footer>
+        <el-button type="primary" @click="detailVisible = false">关闭</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -68,10 +93,11 @@
 import { reactive, ref, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Search, Refresh } from '@element-plus/icons-vue'
-import { listUserStats, changeUserStatus, type UserQuery } from '@/api/admin'
+import { listUserStats, changeUserStatus, getUserDetail, type UserQuery } from '@/api/admin'
+import type { UserStatVO, UserDetailVO } from '@/types'
 
 const loading = ref(false)
-const list = ref<any[]>([])
+const list = ref<UserStatVO[]>([])
 const total = ref(0)
 const query = reactive<UserQuery>({ page: 1, size: 10, keyword: '', status: undefined, role: undefined })
 
@@ -104,7 +130,7 @@ function handleReset() {
   getList()
 }
 
-async function handleToggle(row: any, status: number) {
+async function handleToggle(row: UserStatVO, status: number) {
   const action = status === 1 ? '启用' : '禁用'
   await ElMessageBox.confirm(`确定要${action}用户「${row.username}」吗？`, '提示', {
     confirmButtonText: '确定',
@@ -114,6 +140,22 @@ async function handleToggle(row: any, status: number) {
   await changeUserStatus(row.userId, status)
   ElMessage.success(`已${action}`)
   getList()
+}
+
+// ---- 用户详情弹窗 ----
+const detailVisible = ref(false)
+const detailLoading = ref(false)
+const detail = ref<UserDetailVO | null>(null)
+
+async function handleView(row: UserStatVO) {
+  detail.value = null
+  detailVisible.value = true
+  detailLoading.value = true
+  try {
+    detail.value = await getUserDetail(row.userId)
+  } finally {
+    detailLoading.value = false
+  }
 }
 
 onMounted(getList)

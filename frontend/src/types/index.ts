@@ -84,3 +84,18 @@ export interface UserStatVO {
   completed: number
   completionRate: number
 }
+
+export interface UserDetailVO {
+  userId: number
+  username: string
+  nickname?: string
+  email?: string
+  role: string
+  roleText?: string
+  status: number
+  statusText?: string
+  createTime?: string
+  total: number
+  completed: number
+  completionRate: number
+}
