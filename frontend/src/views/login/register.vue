@@ -5,7 +5,7 @@
         <h2>注册新账号</h2>
         <p>注册的账号默认为普通用户</p>
       </div>
-      <el-form ref="formRef" :model="form" :rules="rules" label-width="70px" size="large">
+      <el-form ref="formRef" :model="form" :rules="rules" label-width="90px" size="large">
         <el-form-item label="用户名" prop="username">
           <el-input v-model="form.username" placeholder="4-20位字母、数字或下划线" clearable />
         </el-form-item>
@@ -132,5 +132,10 @@ async function handleRegister() {
   text-align: center;
   font-size: 14px;
   color: #606266;
+}
+
+/* 兜底：表单标签不换行，避免“确认密码”等四字标签溢出折行 */
+:deep(.el-form-item__label) {
+  white-space: nowrap;
 }
 </style>
