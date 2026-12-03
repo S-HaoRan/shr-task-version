@@ -11,7 +11,7 @@ spring:
     # 说明：库表由本项目自动创建/维护，用户名密码可通过环境变量覆盖，方便评审方一键运行
     url: jdbc:mysql://${MYSQL_HOST:localhost}:${MYSQL_PORT:3306}/${MYSQL_DB:task_collab}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&useSSL=false&createDatabaseIfNotExist=true
     username: ${MYSQL_USER:root}
-    password: ${MYSQL_PASSWORD:root}
+    password: ${MYSQL_PASSWORD:123456}
   sql:
     init:
       mode: always

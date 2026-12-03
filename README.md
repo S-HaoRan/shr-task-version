@@ -55,18 +55,18 @@
 docker compose up -d        # 在项目根目录执行
 ```
 
-方式 B（本机已有 MySQL）：跳过建库建表，后端启动时会**自动执行 `schema.sql` 建表**（库需已存在，JDBC URL 已带 `createDatabaseIfNotExist=true` 会自动建库）。若你的账号密码非 `root/root`，通过环境变量覆盖即可（见下）。
+方式 B（本机已有 MySQL）：跳过建库建表，后端启动时会**自动执行 `schema.sql` 建表**（库需已存在，JDBC URL 已带 `createDatabaseIfNotExist=true` 会自动建库）。默认按 `root/123456` 连接；若你的账号密码不同，通过环境变量覆盖即可（见下）。
 
 ### 2. 启动后端
 
 ```bash
 cd backend
-# 默认连接 localhost:3306 / root / root / task_collab
+# 默认连接 localhost:3306 / root / 123456 / task_collab
 mvn spring-boot:run
 
-# 若你的 MySQL 账号密码不同，用环境变量覆盖（示例：密码 123456）：
-# Windows PowerShell:  $env:MYSQL_PASSWORD="123456"; mvn spring-boot:run
-# Linux/macOS:         MYSQL_PASSWORD=123456 mvn spring-boot:run
+# 若你的 MySQL 账号密码不同，用环境变量覆盖（示例）：
+# Windows PowerShell:  $env:MYSQL_PASSWORD="你的密码"; mvn spring-boot:run
+# Linux/macOS:         MYSQL_PASSWORD="你的密码" mvn spring-boot:run
 ```
 
 启动后：
