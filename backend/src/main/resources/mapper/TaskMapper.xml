@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.taskcollab.mapper.TaskMapper">
+
+    <!--
+        管理端全站任务分页查询。
+        安全：所有条件均使用 #{} 预编译占位符，杜绝 SQL 注入；
+        逻辑删除：手写 SQL 需显式加 t.deleted = 0。
+        注意：TaskVO 的 priorityText / statusText 由 Service 层依据枚举统一填充，此处不做映射。
+    -->
+    <select id="selectAdminTaskPage" resultType="com.example.taskcollab.vo.TaskVO">
+        SELECT t.id          AS id,
+               t.user_id     AS user_id,
+               u.username    AS username,
+               t.title       AS title,
+               t.description AS description,
+               t.due_date    AS due_date,
+               t.priority    AS priority,
+               t.status      AS status,
+               t.create_time AS create_time
+        FROM biz_task t
+                 INNER JOIN sys_user u ON u.id = t.user_id AND u.deleted = 0
+        <where>
+            t.deleted = 0
+            <if test="q.userId != null">
+                AND t.user_id = #{q.userId}
+            </if>
+            <if test="q.status != null">
+                AND t.status = #{q.status}
+            </if>
+            <if test="q.keyword != null and q.keyword != ''">
+                AND t.title LIKE CONCAT('%', #{q.keyword}, '%')
+            </if>
+        </where>
+        ORDER BY t.create_time DESC, t.id DESC
+    </select>
+
+</mapper>

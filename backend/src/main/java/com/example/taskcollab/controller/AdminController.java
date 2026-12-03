@@ -1,0 +1,54 @@
+package com.example.taskcollab.controller;
+
+import cn.dev33.satoken.annotation.SaCheckRole;
+import com.example.taskcollab.common.PageResult;
+import com.example.taskcollab.common.Result;
+import com.example.taskcollab.dto.TaskAdminQueryDTO;
+import com.example.taskcollab.dto.UserQueryDTO;
+import com.example.taskcollab.service.TaskService;
+import com.example.taskcollab.service.UserService;
+import com.example.taskcollab.vo.TaskVO;
+import com.example.taskcollab.vo.UserStatVO;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+/**
+ * 管理端接口。路径以 /admin 开头，由 Sa-Token 拦截器 + @SaCheckRole 双重保证仅管理员可访问。
+ */
+@Tag(name = "后台管理", description = "管理员：用户统计、账号启停、全站任务")
+@RestController
+@RequestMapping("/admin")
+@RequiredArgsConstructor
+@SaCheckRole("ADMIN")
+public class AdminController {
+
+    private final UserService userService;
+    private final TaskService taskService;
+
+    @Operation(summary = "用户列表及任务统计（总数/已完成/完成率）")
+    @GetMapping("/users")
+    public Result<PageResult<UserStatVO>> users(@Valid UserQueryDTO query) {
+        return Result.ok(userService.pageUserStats(query));
+    }
+
+    @Operation(summary = "启用/禁用用户账号")
+    @PutMapping("/users/{id}/status")
+    public Result<Void> changeStatus(@PathVariable Long id, @RequestParam Integer status) {
+        userService.changeStatus(id, status);
+        return Result.ok(status == 1 ? "已启用" : "已禁用", null);
+    }
+
+    @Operation(summary = "全站任务列表（可按用户/状态筛选）")
+    @GetMapping("/tasks")
+    public Result<PageResult<TaskVO>> tasks(@Valid TaskAdminQueryDTO query) {
+        return Result.ok(taskService.pageAll(query));
+    }
+}

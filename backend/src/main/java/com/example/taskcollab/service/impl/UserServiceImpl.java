@@ -1,0 +1,98 @@
+package com.example.taskcollab.service.impl;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
+import com.example.taskcollab.common.BusinessException;
+import com.example.taskcollab.common.ErrorCode;
+import com.example.taskcollab.common.LoginHelper;
+import com.example.taskcollab.common.PageResult;
+import com.example.taskcollab.dto.UserQueryDTO;
+import com.example.taskcollab.entity.SysUser;
+import com.example.taskcollab.mapper.SysUserMapper;
+import com.example.taskcollab.mapper.TaskMapper;
+import com.example.taskcollab.service.UserService;
+import com.example.taskcollab.vo.UserStatVO;
+import com.example.taskcollab.vo.UserTaskStat;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+
+/**
+ * 管理端用户服务实现。
+ */
+@Service
+@RequiredArgsConstructor
+public class UserServiceImpl implements UserService {
+
+    private final SysUserMapper userMapper;
+    private final TaskMapper taskMapper;
+
+    @Override
+    public PageResult<UserStatVO> pageUserStats(UserQueryDTO query) {
+        LambdaQueryWrapper<SysUser> wrapper = new LambdaQueryWrapper<SysUser>()
+                .and(query.getKeyword() != null && !query.getKeyword().isBlank(),
+                        w -> w.like(SysUser::getUsername, query.getKeyword())
+                                .or().like(SysUser::getNickname, query.getKeyword()))
+                .eq(query.getStatus() != null, SysUser::getStatus, query.getStatus())
+                .eq(query.getRole() != null && !query.getRole().isBlank(), SysUser::getRole, query.getRole())
+                .orderByAsc(SysUser::getId);
+
+        Page<SysUser> page = userMapper.selectPage(query.toPage(), wrapper);
+
+        // 一次性取出全站任务统计，转成 userId -> stat 的映射，避免逐个用户查询造成 N+1
+        Map<Long, UserTaskStat> statMap = taskMapper.selectAllUserTaskStats().stream()
+                .collect(Collectors.toMap(UserTaskStat::getUserId, s -> s));
+
+        List<UserStatVO> records = page.getRecords().stream().map(u -> {
+            UserStatVO vo = new UserStatVO();
+            vo.setUserId(u.getId());
+            vo.setUsername(u.getUsername());
+            vo.setNickname(u.getNickname());
+            vo.setRole(u.getRole());
+            vo.setStatus(u.getStatus());
+            UserTaskStat stat = statMap.get(u.getId());
+            long total = stat == null || stat.getTotal() == null ? 0L : stat.getTotal();
+            long completed = stat == null || stat.getCompleted() == null ? 0L : stat.getCompleted();
+            vo.setTotal(total);
+            vo.setCompleted(completed);
+            vo.setCompletionRate(calcRate(completed, total));
+            return vo;
+        }).toList();
+
+        return new PageResult<>(records, page.getTotal(), page.getCurrent(), page.getSize());
+    }
+
+    @Override
+    @Transactional(rollbackFor = Exception.class)
+    public void changeStatus(Long userId, Integer status) {
+        if (status == null || (status != 0 && status != 1)) {
+            throw new BusinessException(ErrorCode.BAD_REQUEST, "状态取值非法");
+        }
+        SysUser user = userMapper.selectById(userId);
+        if (user == null) {
+            throw new BusinessException(ErrorCode.USER_NOT_FOUND);
+        }
+        // 防止管理员误禁用自己导致系统失去唯一管理入口
+        if (status == 0 && userId.equals(LoginHelper.getUserId())) {
+            throw new BusinessException(ErrorCode.CANNOT_DISABLE_SELF);
+        }
+        user.setStatus(status);
+        userMapper.updateById(user);
+    }
+
+    /** 完成率 = 已完成 / 总数 * 100，保留两位小数；total 为 0 时返回 0 */
+    private double calcRate(long completed, long total) {
+        if (total <= 0) {
+            return 0d;
+        }
+        return BigDecimal.valueOf(completed * 100.0 / total)
+                .setScale(2, RoundingMode.HALF_UP)
+                .doubleValue();
+    }
+}
