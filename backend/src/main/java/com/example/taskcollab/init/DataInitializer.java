@@ -43,35 +43,11 @@ public class DataInitializer implements ApplicationRunner {
         }
         log.info("初始化种子数据 ...");
 
-        SysUser admin = createUser("admin", "admin123", "系统管理员", "admin@example.com", RoleType.ADMIN);
+        createUser("admin", "admin123", "系统管理员", "admin@example.com", RoleType.ADMIN);
         SysUser alice = createUser("alice", "user123", "张三", "alice@example.com", RoleType.USER);
         SysUser bob = createUser("bob", "user123", "李四", "bob@example.com", RoleType.USER);
 
-        // 管理员的任务
-        createTask(admin.getId(), "上线前安全检查", "核对密码加密、越权、注入等风险项",
-                LocalDate.now().plusDays(3), TaskPriority.HIGH, TaskStatus.PROCESSING);
-        createTask(admin.getId(), "整理验收账号", "为评审准备管理员/普通用户账号",
-                LocalDate.now().plusDays(1), TaskPriority.MEDIUM, TaskStatus.DONE);
-        createTask(admin.getId(), "审阅全站任务统计", "关注完成率偏低的同学并跟进",
-                LocalDate.now().plusDays(2), TaskPriority.MEDIUM, TaskStatus.PENDING);
-        createTask(admin.getId(), "配置每日数据备份", "MySQL 定时备份与恢复演练",
-                LocalDate.now().minusDays(2), TaskPriority.HIGH, TaskStatus.PENDING);
-        createTask(admin.getId(), "发布 v1.0 版本说明", "整理更新日志并同步团队",
-                LocalDate.now().plusDays(8), TaskPriority.LOW, TaskStatus.DONE);
-        createTask(admin.getId(), "制定下周迭代计划", "拆分任务、估算工时并对齐优先级",
-                LocalDate.now().plusDays(14), TaskPriority.MEDIUM, TaskStatus.PENDING);
-        createTask(admin.getId(), "审阅团队成员任务进度", "汇总各人完成率与阻塞项",
-                LocalDate.now().plusDays(2), TaskPriority.MEDIUM, TaskStatus.PROCESSING);
-        createTask(admin.getId(), "归档历史项目文档", "统一迁移至知识库并标注废弃",
-                LocalDate.now().minusDays(10), TaskPriority.LOW, TaskStatus.DONE);
-        createTask(admin.getId(), "组织月度复盘会议", "汇总反馈、输出改进清单",
-                LocalDate.now().plusDays(6), TaskPriority.MEDIUM, TaskStatus.PENDING);
-        createTask(admin.getId(), "更新系统运维手册", "补充常见故障处理流程",
-                LocalDate.now().plusDays(20), TaskPriority.LOW, TaskStatus.PENDING);
-        createTask(admin.getId(), "协调跨部门接口对接", "对齐鉴权与数据口径",
-                LocalDate.now().plusDays(4), TaskPriority.HIGH, TaskStatus.PROCESSING);
-        createTask(admin.getId(), "优化数据库连接池配置", "评估 HikariCP 参数与慢查询",
-                LocalDate.now().minusDays(5), TaskPriority.MEDIUM, TaskStatus.DONE);
+        // 管理员负责统筹与统计，不使用「我的任务」，故不分配任何任务（保持 0 条）
 
         // 张三的任务
         createTask(alice.getId(), "编写需求文档", "梳理任务协作系统的功能清单",
@@ -127,7 +103,7 @@ public class DataInitializer implements ApplicationRunner {
         createTask(bob.getId(), "编写性能监控手册", "指标解读与告警阈值",
                 LocalDate.now().plusDays(13), TaskPriority.LOW, TaskStatus.PENDING);
 
-        log.info("种子数据初始化完成：1 管理员 + 2 普通用户 + 37 条任务(每人 12~13 条)");
+        log.info("种子数据初始化完成：1 管理员(无任务) + 2 普通用户 + 25 条任务(张三 13 / 李四 12)");
     }
 
     private SysUser createUser(String username, String rawPwd, String nickname,
