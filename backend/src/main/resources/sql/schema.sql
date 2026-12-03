@@ -23,7 +23,7 @@ CREATE TABLE IF NOT EXISTS `sys_user`
     UNIQUE KEY `uk_username` (`username`)
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4
-  COLLATE = utf8mb4_unicode_ci COMMENT ='系统用户表';
+  COLLATE = utf8mb4_0900_ai_ci COMMENT ='系统用户表';
 
 -- ------------------------- 任务表 -------------------------
 CREATE TABLE IF NOT EXISTS `biz_task`
@@ -45,4 +45,4 @@ CREATE TABLE IF NOT EXISTS `biz_task`
     KEY `idx_user_create_time` (`user_id`, `create_time`)
 ) ENGINE = InnoDB
   DEFAULT CHARSET = utf8mb4
-  COLLATE = utf8mb4_unicode_ci COMMENT ='任务表';
+  COLLATE = utf8mb4_0900_ai_ci COMMENT ='任务表';
