@@ -1,7 +1,7 @@
 package com.example.taskcollab.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.example.taskcollab.entity.SysUser;
+import com.example.taskcollab.domain.entity.SysUser;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;

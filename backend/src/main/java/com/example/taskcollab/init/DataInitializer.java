@@ -1,8 +1,8 @@
 package com.example.taskcollab.init;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.example.taskcollab.entity.SysUser;
-import com.example.taskcollab.entity.Task;
+import com.example.taskcollab.domain.entity.SysUser;
+import com.example.taskcollab.domain.entity.Task;
 import com.example.taskcollab.enums.RoleType;
 import com.example.taskcollab.enums.TaskPriority;
 import com.example.taskcollab.enums.TaskStatus;

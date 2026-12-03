@@ -2,11 +2,11 @@ package com.example.taskcollab.controller;
 
 import com.example.taskcollab.common.PageResult;
 import com.example.taskcollab.common.Result;
-import com.example.taskcollab.dto.TaskCreateDTO;
-import com.example.taskcollab.dto.TaskQueryDTO;
-import com.example.taskcollab.dto.TaskUpdateDTO;
+import com.example.taskcollab.domain.dto.TaskCreateDTO;
+import com.example.taskcollab.domain.dto.TaskQueryDTO;
+import com.example.taskcollab.domain.dto.TaskUpdateDTO;
 import com.example.taskcollab.service.TaskService;
-import com.example.taskcollab.vo.TaskVO;
+import com.example.taskcollab.domain.vo.TaskVO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;

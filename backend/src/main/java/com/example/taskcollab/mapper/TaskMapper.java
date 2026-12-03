@@ -2,10 +2,10 @@ package com.example.taskcollab.mapper;
 
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
-import com.example.taskcollab.dto.TaskAdminQueryDTO;
-import com.example.taskcollab.entity.Task;
-import com.example.taskcollab.vo.TaskVO;
-import com.example.taskcollab.vo.UserTaskStat;
+import com.example.taskcollab.domain.dto.TaskAdminQueryDTO;
+import com.example.taskcollab.domain.entity.Task;
+import com.example.taskcollab.domain.vo.TaskVO;
+import com.example.taskcollab.domain.vo.UserTaskStat;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 import org.apache.ibatis.annotations.Select;

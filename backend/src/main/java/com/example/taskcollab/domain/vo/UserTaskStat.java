@@ -1,4 +1,4 @@
-package com.example.taskcollab.vo;
+package com.example.taskcollab.domain.vo;
 
 import lombok.Data;
 

@@ -1,4 +1,4 @@
-package com.example.taskcollab.dto;
+package com.example.taskcollab.domain.dto;
 
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import io.swagger.v3.oas.annotations.media.Schema;

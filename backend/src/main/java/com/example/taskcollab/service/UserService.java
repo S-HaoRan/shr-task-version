@@ -1,9 +1,9 @@
 package com.example.taskcollab.service;
 
 import com.example.taskcollab.common.PageResult;
-import com.example.taskcollab.dto.UserQueryDTO;
-import com.example.taskcollab.vo.UserDetailVO;
-import com.example.taskcollab.vo.UserStatVO;
+import com.example.taskcollab.domain.dto.UserQueryDTO;
+import com.example.taskcollab.domain.vo.UserDetailVO;
+import com.example.taskcollab.domain.vo.UserStatVO;
 
 /**
  * 管理端用户服务：用户列表 + 任务统计、单用户详情、账号启用/禁用。

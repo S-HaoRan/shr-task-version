@@ -1,11 +1,11 @@
 package com.example.taskcollab.service;
 
 import com.example.taskcollab.common.PageResult;
-import com.example.taskcollab.dto.TaskAdminQueryDTO;
-import com.example.taskcollab.dto.TaskCreateDTO;
-import com.example.taskcollab.dto.TaskQueryDTO;
-import com.example.taskcollab.dto.TaskUpdateDTO;
-import com.example.taskcollab.vo.TaskVO;
+import com.example.taskcollab.domain.dto.TaskAdminQueryDTO;
+import com.example.taskcollab.domain.dto.TaskCreateDTO;
+import com.example.taskcollab.domain.dto.TaskQueryDTO;
+import com.example.taskcollab.domain.dto.TaskUpdateDTO;
+import com.example.taskcollab.domain.vo.TaskVO;
 
 /**
  * 任务服务：普通用户的增删改查 + 管理端全站任务查询。

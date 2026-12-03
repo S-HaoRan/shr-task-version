@@ -8,7 +8,7 @@
         逻辑删除：手写 SQL 需显式加 t.deleted = 0。
         注意：TaskVO 的 priorityText / statusText 由 Service 层依据枚举统一填充，此处不做映射。
     -->
-    <select id="selectAdminTaskPage" resultType="com.example.taskcollab.vo.TaskVO">
+    <select id="selectAdminTaskPage" resultType="com.example.taskcollab.domain.vo.TaskVO">
         SELECT t.id          AS id,
                t.user_id     AS user_id,
                u.username    AS username,

@@ -1,4 +1,4 @@
-package com.example.taskcollab.vo;
+package com.example.taskcollab.domain.vo;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
